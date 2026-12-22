@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
 
@@ -10,9 +11,6 @@
   <!-- SEO -->
   <meta name="description"
         content="کافه زحل؛ معرفی دانه‌های قهوه، ابزارهای دم‌آوری و نوشیدنی‌های گرم و سرد">
-
-  <meta name="keywords"
-        content="کافه زحل, قهوه, نوشیدنی گرم, نوشیدنی سرد, دم‌افزار, دانه قهوه">
 
   <meta name="author" content="Cafe Zohal">
 
@@ -65,16 +63,21 @@
   <link rel="icon"
         type="image/svg+xml"
         href="/logo.svg">
-  
-  <meta name="keywords" content="کافه زحل, قهوه, نوشیدنی گرم, نوشیدنی سرد, دم‌افزار, دانه قهوه">
-  <meta name="author" content="Cafe Zohal">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://zohalcafe.ir/">
 
   <style>
+
     @font-face {
       font-family: 'Vazirmatn';
       src: url('https://cdn.fontcdn.ir/Font/Persian/Vazirmatn/Vazirmatn-Regular.woff2') format('woff2');
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -84,21 +87,38 @@
       color: #d4c29e;
       overflow-x: hidden;
       min-height: 100vh;
+
+      display: flex;
+      flex-direction: column;
     }
 
-    /* هدر */
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    /* =========================
+       هدر
+    ========================= */
+
     header {
       position: fixed;
       top: 0;
+      left: 0;
       width: 100%;
+
       background-color: rgba(13, 13, 13, 0.9);
+
       padding: 10px 20px;
+
       z-index: 10;
+
       box-shadow: 0 2px 8px rgba(0,0,0,0.6);
 
       display: flex;
       justify-content: space-between;
       align-items: center;
+
+      direction: ltr;
     }
 
     .header-title {
@@ -106,85 +126,162 @@
       font-weight: bold;
       text-align: center;
       flex: 1;
+      direction: rtl;
     }
 
     .header-left {
       display: flex;
       gap: 10px;
+      direction: rtl;
+      flex-shrink: 0;
     }
 
     .header-left button {
       background-color: #2d2d2d;
       color: #d4c29e;
+
       border: none;
+
       padding: 6px 12px;
+
       cursor: pointer;
+
       border-radius: 8px;
+
       font-size: 0.9rem;
+
       white-space: nowrap;
+
+      font-family: inherit;
+
+      transition: background-color 0.3s;
     }
+
+    .header-left button:hover {
+      background-color: #524f4b;
+    }
+
+    .header-spacer {
+      width: 155px;
+      flex-shrink: 0;
+    }
+
+    /* =========================
+       لوگوی پس‌زمینه
+    ========================= */
 
     .background-logo {
       position: fixed;
+
       top: 50%;
       left: 50%;
+
       transform: translate(-50%, -50%);
+
       opacity: 0.9;
+
       z-index: 0;
+
       width: 110vmin;
       max-width: 1100px;
+
+      pointer-events: none;
     }
+
+    /* =========================
+       منوی دسته‌بندی
+    ========================= */
 
     nav {
       margin-top: 80px;
+
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
+
       gap: 10px;
+
       z-index: 5;
       position: relative;
+
+      padding: 0 15px;
     }
 
     nav button {
       background-color: #2d2d2d;
       color: #d4c29e;
+
       border: none;
+
       padding: 10px 20px;
+
       cursor: pointer;
+
       border-radius: 10px;
+
       font-size: 1rem;
-      transition: background 0.3s;
+
+      font-family: inherit;
+
+      transition: background-color 0.3s;
     }
 
-    nav button.active, nav button:hover {
+    nav button.active,
+    nav button:hover {
       background-color: #524f4b;
+    }
+
+    /* =========================
+       محتوای اصلی
+    ========================= */
+
+    main {
+      flex: 1;
+      width: 100%;
+      position: relative;
+      z-index: 5;
     }
 
     .tab-content {
       display: none;
+
       padding: 20px;
-      z-index: 5;
+
       position: relative;
     }
 
     .tab-content.active {
       display: flex;
+
       flex-wrap: wrap;
+
       justify-content: center;
+
       gap: 20px;
     }
 
-    /* کارت عکس کوچک */
+    /* =========================
+       کارت تصاویر
+    ========================= */
+
     .img-card {
       text-align: center;
       width: 200px;
+      max-width: 100%;
     }
 
     .img-card img {
+      display: block;
+
       width: 100%;
+      height: auto;
+
       border-radius: 10px;
+
       box-shadow: 0 0 8px rgba(0,0,0,0.5);
-      cursor: pointer;
+
+      cursor: zoom-in;
+
       transition: transform 0.3s;
     }
 
@@ -194,34 +291,58 @@
 
     .img-title {
       margin-top: 8px;
+
       font-size: 0.95rem;
+
       color: #3a3a3a;
+
       font-weight: bold;
     }
 
-    /* بزرگ‌نمایی عکس */
+    /* =========================
+       بزرگ‌نمایی تصاویر
+    ========================= */
+
     .image-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.8);
+
+      inset: 0;
+
+      background: rgba(0,0,0,0.85);
+
       display: none;
+
       justify-content: center;
       align-items: center;
       flex-direction: column;
+
       z-index: 20;
+
       color: white;
+
       text-align: center;
-      padding-top: 20px;
+
+      padding: 20px;
+    }
+
+    .image-overlay.active {
+      display: flex;
     }
 
     .image-overlay img {
       max-width: 90%;
-      max-height: 80%;
+      max-height: 80vh;
+
+      width: auto;
+      height: auto;
+
+      object-fit: contain;
+
       border-radius: 15px;
+
       box-shadow: 0 0 20px rgba(255,255,255,0.4);
+
+      cursor: default;
     }
 
     .image-title {
@@ -229,200 +350,607 @@
       margin-bottom: 15px;
     }
 
-    /* فوتر */
+    /* =========================
+       فوتر
+    ========================= */
+
     footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
       background-color: #1a1a1a;
+
       color: #d4c29e;
+
       text-align: center;
+
       padding: 15px 10px;
+
       font-size: 0.95rem;
-      display: none;
-      z-index: 15;
+
+      width: 100%;
+
+      position: relative;
+
+      z-index: 5;
+
+      margin-top: auto;
     }
 
-    /* مودال‌ها */
+    /* =========================
+       پنجره‌های درباره ما
+    ========================= */
+
     .modal {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+
+      inset: 0;
+
       background: rgba(0,0,0,0.7);
+
       display: none;
+
       justify-content: center;
       align-items: center;
+
       z-index: 30;
+
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
     }
 
     .modal-box {
       background: #2d2d2d;
+
       color: #d4c29e;
+
       padding: 20px;
+
       border-radius: 10px;
-      width: 80%;
+
+      width: 100%;
       max-width: 400px;
+
+      max-height: 85vh;
+
+      overflow-y: auto;
+
       text-align: center;
+
       line-height: 1.8;
     }
 
     .modal-box button {
       margin-top: 15px;
+
       padding: 8px 15px;
+
       border: none;
+
       background: #524f4b;
+
       color: #d4c29e;
+
       border-radius: 8px;
+
       cursor: pointer;
+
+      font-family: inherit;
+    }
+
+    /* =========================
+       نسخه موبایل
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      header {
+        flex-direction: column;
+        gap: 10px;
+
+        padding: 10px;
+      }
+
+      .header-title {
+        font-size: 1.3rem;
+        order: 1;
+      }
+
+      .header-left {
+        order: 2;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+      }
+
+      .header-left button {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+      }
+
+      .header-spacer {
+        display: none;
+      }
+
+      nav {
+        margin-top: 120px;
+      }
+
+      nav button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+      }
+
+      .img-card {
+        width: 45%;
+        max-width: 200px;
+      }
+
+      .img-title {
+        font-size: 0.85rem;
+      }
+
+    }
+
+    @media (max-width: 360px) {
+
+      .img-card {
+        width: 100%;
+        max-width: 260px;
+      }
+
+      nav {
+        margin-top: 130px;
+      }
+
     }
 
   </style>
+
 </head>
 
 <body>
 
+  <!-- هدر -->
   <header>
+
     <div class="header-left">
-      <button id="about-btn">درباره ما</button>
-      <button id="contact-btn">تماس با ما</button>
+
+      <button type="button" id="about-btn">
+        درباره ما
+      </button>
+
+      <button type="button" id="contact-btn">
+        تماس با ما
+      </button>
+
     </div>
 
-    <div class="header-title">کافه زحل ☕</div>
+    <div class="header-title">
+      کافه زحل ☕
+    </div>
 
-    <div style="width:80px;"></div>
+    <div class="header-spacer"></div>
+
   </header>
 
-  <img class="background-logo" src="logo.svg" alt="لوگوی کافه زحل" />
+  <!-- لوگوی پس‌زمینه -->
+  <img
+    class="background-logo"
+    src="logo.svg"
+    alt=""
+    aria-hidden="true">
 
-  <nav>
-    <button class="tab-btn active" data-tab="coffee">دانه قهوه</button>
-    <button class="tab-btn" data-tab="tools">دم‌افزارها</button>
-    <button class="tab-btn" data-tab="cold">نوشیدنی‌های سرد</button>
-    <button class="tab-btn" data-tab="hot">نوشیدنی‌های گرم</button>
+  <!-- دسته‌بندی‌ها -->
+  <nav aria-label="دسته‌بندی محصولات">
+
+    <button type="button" class="tab-btn active" data-tab="coffee">
+      دانه قهوه
+    </button>
+
+    <button type="button" class="tab-btn" data-tab="tools">
+      دم‌افزارها
+    </button>
+
+    <button type="button" class="tab-btn" data-tab="cold">
+      نوشیدنی‌های سرد
+    </button>
+
+    <button type="button" class="tab-btn" data-tab="hot">
+      نوشیدنی‌های گرم
+    </button>
+
   </nav>
 
-  <!-- دانه قهوه -->
-  <div id="coffee" class="tab-content active">
-    <div class="img-card"><img src="dane 1.jpg" alt="دانه قهوه 1"><div class="img-title">دانه قهوه 1</div></div>
-    <div class="img-card"><img src="dane 2.jpg" alt="دانه قهوه 2"><div class="img-title">دانه قهوه 2</div></div>
-    <div class="img-card"><img src="dane 3.jpg" alt="دانه قهوه 3"><div class="img-title">دانه قهوه 3</div></div>
-    <div class="img-card"><img src="dane 4.jpg" alt="دانه قهوه 4"><div class="img-title">دانه قهوه 4</div></div>
-  </div>
+  <!-- محتوای اصلی -->
+  <main>
 
-  <!-- دم‌افزارها -->
-  <div id="tools" class="tab-content">
-    <div class="img-card"><img src="dam 1.jpg" alt="دم‌افزار 1"><div class="img-title">دم‌افزار 1</div></div>
-    <div class="img-card"><img src="dam 2.jpg" alt="دم‌افزار 2"><div class="img-title">دم‌افزار 2</div></div>
-    <div class="img-card"><img src="dam 3.jpg" alt="دم‌افزار 3"><div class="img-title">دم‌افزار 3</div></div>
-    <div class="img-card"><img src="dam 4.jpg" alt="دم‌افزار 4"><div class="img-title">دم‌افزار 4</div></div>
-    <div class="img-card"><img src="dam 5.jpg" alt="دم‌افزار 5"><div class="img-title">دم‌افزار 5</div></div>
-    <div class="img-card"><img src="dam 6.jpg" alt="دم‌افزار 6"><div class="img-title">دم‌افزار 6</div></div>
-  </div>
+    <!-- دانه قهوه -->
+    <div id="coffee" class="tab-content active">
 
-  <!-- نوشیدنی سرد -->
-  <div id="cold" class="tab-content">
-    <div class="img-card"><img src="cold 1.jpg" alt="نوشیدنی سرد 1"><div class="img-title">نوشیدنی سرد 1</div></div>
-    <div class="img-card"><img src="cold 2.jpg" alt="نوشیدنی سرد 2"><div class="img-title">نوشیدنی سرد 2</div></div>
-    <div class="img-card"><img src="cold 3.jpg" alt="نوشیدنی سرد 3"><div class="img-title">نوشیدنی سرد 3</div></div>
-    <div class="img-card"><img src="cold 4.jpg" alt="نوشیدنی سرد 4"><div class="img-title">نوشیدنی سرد 4</div></div>
-    <div class="img-card"><img src="cold 5.jpg" alt="نوشیدنی سرد 5"><div class="img-title">نوشیدنی سرد 5</div></div>
-    <div class="img-card"><img src="cold 6.jpg" alt="نوشیدنی سرد 6"><div class="img-title">نوشیدنی سرد 6</div></div>
-  </div>
+      <div class="img-card">
+        <img src="dane 1.jpg" alt="دانه قهوه 1" loading="lazy" decoding="async">
+        <div class="img-title">دانه قهوه 1</div>
+      </div>
 
-  <!-- نوشیدنی گرم -->
-  <div id="hot" class="tab-content">
-    <div class="img-card"><img src="hot 1.jpg" alt="نوشیدنی گرم 1"><div class="img-title">نوشیدنی گرم 1</div></div>
-    <div class="img-card"><img src="hot 2.jpg" alt="نوشیدنی گرم 2"><div class="img-title">نوشیدنی گرم 2</div></div>
-    <div class="img-card"><img src="hot 3.jpg" alt="نوشیدنی گرم 3"><div class="img-title">نوشیدنی گرم 3</div></div>
-    <div class="img-card"><img src="hot 4.jpg" alt="نوشیدنی گرم 4"><div class="img-title">نوشیدنی گرم 4</div></div>
-    <div class="img-card"><img src="hot 5.jpg" alt="نوشیدنی گرم 5"><div class="img-title">نوشیدنی گرم 5</div></div>
-  </div>
+      <div class="img-card">
+        <img src="dane 2.jpg" alt="دانه قهوه 2" loading="lazy" decoding="async">
+        <div class="img-title">دانه قهوه 2</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dane 3.jpg" alt="دانه قهوه 3" loading="lazy" decoding="async">
+        <div class="img-title">دانه قهوه 3</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dane 4.jpg" alt="دانه قهوه 4" loading="lazy" decoding="async">
+        <div class="img-title">دانه قهوه 4</div>
+      </div>
+
+    </div>
+
+    <!-- دم‌افزارها -->
+    <div id="tools" class="tab-content">
+
+      <div class="img-card">
+        <img src="dam 1.jpg" alt="دم‌افزار 1" loading="lazy" decoding="async">
+        <div class="img-title">دم‌افزار 1</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dam 2.jpg" alt="دم‌افزار 2" loading="lazy" decoding="async">
+        <div class="img-title">دم‌افزار 2</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dam 3.jpg" alt="دم‌افزار 3" loading="lazy" decoding="async">
+        <div class="img-title">دم‌افزار 3</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dam 4.jpg" alt="دم‌افزار 4" loading="lazy" decoding="async">
+        <div class="img-title">دم‌افزار 4</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dam 5.jpg" alt="دم‌افزار 5" loading="lazy" decoding="async">
+        <div class="img-title">دم‌افزار 5</div>
+      </div>
+
+      <div class="img-card">
+        <img src="dam 6.jpg" alt="دم‌افزار 6" loading="lazy" decoding="async">
+        <div class="img-title">دم‌افزار 6</div>
+      </div>
+
+    </div>
+
+    <!-- نوشیدنی‌های سرد -->
+    <div id="cold" class="tab-content">
+
+      <div class="img-card">
+        <img src="cold 1.jpg" alt="نوشیدنی سرد 1" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی سرد 1</div>
+      </div>
+
+      <div class="img-card">
+        <img src="cold 2.jpg" alt="نوشیدنی سرد 2" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی سرد 2</div>
+      </div>
+
+      <div class="img-card">
+        <img src="cold 3.jpg" alt="نوشیدنی سرد 3" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی سرد 3</div>
+      </div>
+
+      <div class="img-card">
+        <img src="cold 4.jpg" alt="نوشیدنی سرد 4" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی سرد 4</div>
+      </div>
+
+      <div class="img-card">
+        <img src="cold 5.jpg" alt="نوشیدنی سرد 5" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی سرد 5</div>
+      </div>
+
+      <div class="img-card">
+        <img src="cold 6.jpg" alt="نوشیدنی سرد 6" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی سرد 6</div>
+      </div>
+
+    </div>
+
+    <!-- نوشیدنی‌های گرم -->
+    <div id="hot" class="tab-content">
+
+      <div class="img-card">
+        <img src="hot 1.jpg" alt="نوشیدنی گرم 1" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی گرم 1</div>
+      </div>
+
+      <div class="img-card">
+        <img src="hot 2.jpg" alt="نوشیدنی گرم 2" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی گرم 2</div>
+      </div>
+
+      <div class="img-card">
+        <img src="hot 3.jpg" alt="نوشیدنی گرم 3" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی گرم 3</div>
+      </div>
+
+      <div class="img-card">
+        <img src="hot 4.jpg" alt="نوشیدنی گرم 4" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی گرم 4</div>
+      </div>
+
+      <div class="img-card">
+        <img src="hot 5.jpg" alt="نوشیدنی گرم 5" loading="lazy" decoding="async">
+        <div class="img-title">نوشیدنی گرم 5</div>
+      </div>
+
+    </div>
+
+  </main>
 
   <!-- بزرگ‌نمایی عکس -->
-  <div class="image-overlay" id="overlay">
+  <div class="image-overlay" id="overlay" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+
     <div class="image-title" id="image-title"></div>
-    <img id="overlay-img" src="" alt="" />
+
+    <img id="overlay-img" src="" alt="">
+
   </div>
 
-  <!-- مودال‌ها -->
-  <div class="modal" id="about-modal">
+  <!-- درباره ما -->
+  <div class="modal" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
+
     <div class="modal-box">
-      <h3>درباره ما</h3>
-      کافه زحل.
-      <br><br>
-      <button onclick="document.getElementById('about-modal').style.display='none'">بستن</button>
+
+      <h3 id="about-title">درباره ما</h3>
+
+      <p>کافه زحل.</p>
+
+      <button type="button" class="close-modal">
+        بستن
+      </button>
+
     </div>
+
   </div>
 
-  <div class="modal" id="contact-modal">
+  <!-- تماس با ما -->
+  <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+
     <div class="modal-box">
-      <h3>تماس با ما</h3>
-      آدرس: اصفهان<br>
-      شماره تماس: 031-0000000<br>
-      اینستاگرام: @******
-      <br><br>
-      <button onclick="document.getElementById('contact-modal').style.display='none'">بستن</button>
+
+      <h3 id="contact-title">تماس با ما</h3>
+
+      <p>آدرس: اصفهان</p>
+
+      <p>شماره تماس: 031-0000000</p>
+
+      <p>اینستاگرام: @******</p>
+
+      <button type="button" class="close-modal">
+        بستن
+      </button>
+
     </div>
+
   </div>
 
+  <!-- فوتر -->
   <footer>
-    © 2024 کافه زحل — بهترین تجربه‌ی قهوه
+    © 2024 کافه زحل | بهترین تجربه قهوه
   </footer>
 
   <script>
-    /* تب‌ها */
+
+    /* =========================
+       مدیریت تب‌ها
+    ========================= */
+
     const buttons = document.querySelectorAll('.tab-btn');
+
     const contents = document.querySelectorAll('.tab-content');
 
     buttons.forEach(button => {
+
       button.addEventListener('click', () => {
+
         buttons.forEach(b => b.classList.remove('active'));
+
         contents.forEach(c => c.classList.remove('active'));
+
         button.classList.add('active');
-        document.getElementById(button.dataset.tab).classList.add('active');
+
+        const target = document.getElementById(button.dataset.tab);
+
+        if (target) {
+          target.classList.add('active');
+        }
+
+        updateFooter();
+
       });
+
     });
 
-    /* بزرگ‌نمایی عکس */
+    /* =========================
+       بزرگ‌نمایی عکس
+    ========================= */
+
     const overlay = document.getElementById('overlay');
+
     const overlayImg = document.getElementById('overlay-img');
+
     const imageTitle = document.getElementById('image-title');
 
+    function lockScroll() {
+      document.body.classList.add('no-scroll');
+    }
+
+    function unlockScroll() {
+      document.body.classList.remove('no-scroll');
+    }
+
+    function openImage(img) {
+
+      overlayImg.src = img.src;
+
+      overlayImg.alt = img.alt;
+
+      imageTitle.textContent = img.alt;
+
+      overlay.classList.add('active');
+
+      lockScroll();
+
+    }
+
+    function closeImage() {
+
+      overlay.classList.remove('active');
+
+      unlockScroll();
+
+      overlayImg.removeAttribute('src');
+
+    }
+
     document.querySelectorAll('.tab-content img').forEach(img => {
+
       img.addEventListener('click', () => {
-        overlayImg.src = img.src;
-        imageTitle.textContent = img.alt;
-        overlay.style.display = 'flex';
+
+        openImage(img);
+
       });
+
     });
 
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) {
-        overlay.style.display = 'none';
+    overlay.addEventListener('click', (event) => {
+
+      if (event.target === overlay) {
+        closeImage();
       }
+
     });
 
-    /* فوتر */
+    /* =========================
+       مودال‌ها
+    ========================= */
+
+    const aboutModal = document.getElementById('about-modal');
+
+    const contactModal = document.getElementById('contact-modal');
+
+    function openModal(modal) {
+
+      modal.classList.add('active');
+
+      lockScroll();
+
+    }
+
+    function closeModal(modal) {
+
+      modal.classList.remove('active');
+
+      unlockScroll();
+
+    }
+
+    document.getElementById('about-btn').addEventListener('click', () => {
+
+      openModal(aboutModal);
+
+    });
+
+    document.getElementById('contact-btn').addEventListener('click', () => {
+
+      openModal(contactModal);
+
+    });
+
+    document.querySelectorAll('.close-modal').forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        closeModal(button.closest('.modal'));
+
+      });
+
+    });
+
+    document.querySelectorAll('.modal').forEach(modal => {
+
+      modal.addEventListener('click', (event) => {
+
+        if (event.target === modal) {
+          closeModal(modal);
+        }
+
+      });
+
+    });
+
+    /* =========================
+       بستن پنجره‌ها با Escape
+    ========================= */
+
+    document.addEventListener('keydown', (event) => {
+
+      if (event.key === 'Escape') {
+
+        if (overlay.classList.contains('active')) {
+          closeImage();
+        }
+
+        document.querySelectorAll('.modal.active').forEach(modal => {
+          closeModal(modal);
+        });
+
+      }
+
+    });
+
+    /* =========================
+       مدیریت فوتر
+    ========================= */
+
     const footer = document.querySelector('footer');
 
-    window.addEventListener('scroll', () => {
+    function updateFooter() {
+
       const scrollPosition = window.scrollY + window.innerHeight;
+
       const pageHeight = document.documentElement.scrollHeight;
 
-      footer.style.display = scrollPosition >= pageHeight - 5 ? 'block' : 'none';
-    });
+      const isAtBottom = scrollPosition >= pageHeight - 5;
 
-    /* مودال‌ها */
-    document.getElementById('about-btn').onclick = () => {
-      document.getElementById('about-modal').style.display = 'flex';
-    };
+      if (pageHeight <= window.innerHeight) {
 
-    document.getElementById('contact-btn').onclick = () => {
-      document.getElementById('contact-modal').style.display = 'flex';
-    };
+        footer.style.display = 'block';
+
+      } else {
+
+        footer.style.display = 'block';
+
+      }
+
+    }
+
+    window.addEventListener('scroll', updateFooter);
+
+    window.addEventListener('resize', updateFooter);
+
+    window.addEventListener('load', updateFooter);
+
+    updateFooter();
+
   </script>
 
 </body>
